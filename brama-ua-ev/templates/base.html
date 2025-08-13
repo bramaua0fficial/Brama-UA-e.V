@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Brama-UA-e.V{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <a href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo"></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Домой</a></li>
+                <li><a href="https://facebook.com" target="_blank">Facebook</a></li>
+                <li><a href="https://instagram.com" target="_blank">Instagram</a></li>
+                <li><a href="https://telegram.org" target="_blank">Telegram</a></li>
+                <li><a href="mailto:example@example.com">Email</a></li>
+            </ul>
+            <div class="language-switcher">
+                <a href="?lang=ua">UA</a> | <a href="?lang=de">DE</a> | <a href="?lang=en">EN</a>
+            </div>
+            <div class="auth-buttons">
+                <a href="{{ url_for('login') }}">Войти</a>
+                <a href="{{ url_for('register') }}">Зарегистрироваться</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p><a href="{{ url_for('privacy_policy') }}">Политика конфиденциальности</a></p>
+        <p><a href="{{ url_for('agb') }}">AGB</a></p>
+        <p><a href="{{ url_for('impressum') }}">Impressum</a></p>
+    </footer>
+
+    <div class="chatbot-widget">
+        <!-- Chatbot widget code goes here -->
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brama-UA-e.V - Головна</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    {% include 'base.html' %}
+
+    <header>
+        <h1>Ласкаво просимо до Brama-UA-e.V</h1>
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('login') }}">Вхід</a></li>
+                <li><a href="{{ url_for('register') }}">Реєстрація</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="info-block">
+            <h2>Інформаційний блок</h2>
+            <p>{{ info_text }}</p>
+            <img src="{{ url_for('static', filename='images/info_image.jpg') }}" alt="Інформаційне зображення">
+        </section>
+
+        <section id="gallery">
+            <h2>Галерея</h2>
+            <div class="carousel">
+                {% for image in gallery_images %}
+                    <div class="carousel-item">
+                        <img src="{{ url_for('static', filename='images/' + image.filename) }}" alt="{{ image.description }}">
+                        <p>{{ image.description }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Проекти</h2>
+            <ul>
+                {% for project in projects %}
+                    <li>
+                        <a href="{{ url_for('project_detail', project_id=project.id) }}">{{ project.title }}</a>
+                        <p>{{ project.short_description }}</p>
+                        {% if current_user.is_authenticated %}
+                            <button onclick="vote('{{ project.id }}')">Голосувати</button>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p><a href="{{ url_for('privacy_policy') }}">Політика конфіденційності</a></p>
+        <p><a href="{{ url_for('agb') }}">AGB</a></p>
+        <p><a href="{{ url_for('impressum') }}">Impressum</a></p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/scripts.js') }}"></script>
+</body>
+</html>

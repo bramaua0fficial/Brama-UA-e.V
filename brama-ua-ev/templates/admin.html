@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    {% include 'base.html' %}
+
+    <div class="admin-container">
+        <h1>Admin Panel</h1>
+        
+        <section class="user-management">
+            <h2>User Management</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.is_active }}</td>
+                        <td>
+                            <a href="{{ url_for('admin.edit_user', user_id=user.id) }}">Edit</a>
+                            <a href="{{ url_for('admin.delete_user', user_id=user.id) }}">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </section>
+
+        <section class="content-management">
+            <h2>Content Management</h2>
+            <a href="{{ url_for('admin.create_content') }}">Create New Content</a>
+            <ul>
+                {% for content in contents %}
+                <li>
+                    {{ content.title }} 
+                    <a href="{{ url_for('admin.edit_content', content_id=content.id) }}">Edit</a>
+                    <a href="{{ url_for('admin.delete_content', content_id=content.id) }}">Delete</a>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

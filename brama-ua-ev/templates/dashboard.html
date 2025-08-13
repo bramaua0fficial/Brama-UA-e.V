@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Личный кабинет</title>
+</head>
+<body>
+    {% include 'base.html' %}
+
+    <div class="dashboard">
+        <h1>Добро пожаловать, {{ user.name }}!</h1>
+        <div class="balance">
+            <h2>Ваш баланс: {{ user.balance }} €</h2>
+        </div>
+
+        <h2>Ваши проекты</h2>
+        <ul>
+            {% for project in user.projects %}
+                <li>
+                    <a href="{{ url_for('project_detail', project_id=project.id) }}">{{ project.title }}</a>
+                    <p>{{ project.description }}</p>
+                </li>
+            {% else %}
+                <li>У вас нет проектов.</li>
+            {% endfor %}
+        </ul>
+
+        <div class="actions">
+            <a href="{{ url_for('create_project') }}" class="btn">Создать новый проект</a>
+            <a href="{{ url_for('logout') }}" class="btn">Выйти</a>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
